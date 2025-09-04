@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placar Futsal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: #141422;
+      --text-light: #eaeaea;
+      --accent: #00ff88;
+      --accent-glow: rgba(0, 255, 136, 0.6);
+      --btn-radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111122, var(--bg-dark));
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: 0 0 16px var(--accent-glow);
+      letter-spacing: 2px;
+    }
+
+    /* Placar */
+    .scoreboard {
+      background: var(--bg-card);
+      border: 3px solid var(--accent);
+      border-radius: 24px;
+      padding: 2rem;
+      margin-top: 2rem;
+      box-shadow: 0 0 25px var(--accent-glow);
+      max-width: 1000px;
+      width: 95%;
+      text-align: center;
+    }
+
+    /* Cronômetro */
+    .timer {
+      margin: 1.5rem 0;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Times */
+    .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .team {
+      flex: 1;
+    }
+
+    .team-name {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .score {
+      font-size: 5rem;
+      font-weight: 700;
+      text-shadow: 0 0 18px var(--accent-glow);
+      margin-bottom: 0.5rem;
+    }
+
+    .fouls {
+      margin-top: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    /* Botões menores */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--btn-radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: var(--bg-dark);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* Botão salvar */
+    .save-container {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .save-btn {
+      font-size: 1rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--btn-radius);
+      background: var(--accent);
+      color: var(--bg-dark);
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--accent-glow);
+      transition: 0.3s;
+    }
+
+    .save-btn:hover {
+      background: #00cc6d;
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Placar Futsal</h1>
+  </header>
+
+  <div class="scoreboard">
+    <!-- Cronômetro -->
+    <div class="timer" id="timer">00:00</div>
+    <div class="timer-controls">
+      <button class="btn" id="start">▶ Iniciar</button>
+      <button class="btn" id="pause">⏸ Pausar</button>
+      <button class="btn" id="reset">⏹ Resetar</button>
+    </div>
+
+    <!-- Times -->
+    <div class="teams">
+      <div class="team" id="team1">
+        <div class="team-name" contenteditable="true">Time A</div>
+        <div class="score" id="score1">0</div>
+        <div class="controls">
+          <button class="btn add-goal" data-team="1">+ Gol</button>
+          <button class="btn remove-goal" data-team="1">- Gol</button>
+        </div>
+        <div class="fouls">
+          Faltas: <span id="fouls1">0</span>
+          <div class="controls">
+            <button class="btn add-foul" data-team="1">+ Falta</button>
+            <button class="btn remove-foul" data-team="1">- Falta</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="team" id="team2">
+        <div class="team-name" contenteditable="true">Time B</div>
+        <div class="score" id="score2">0</div>
+        <div class="controls">
+          <button class="btn add-goal" data-team="2">+ Gol</button>
+          <button class="btn remove-goal" data-team="2">- Gol</button>
+        </div>
+        <div class="fouls">
+          Faltas: <span id="fouls2">0</span>
+          <div class="controls">
+            <button class="btn add-foul" data-team="2">+ Falta</button>
+            <button class="btn remove-foul" data-team="2">- Falta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão salvar -->
+    <div class="save-container">
+      <button class="save-btn" id="saveMatch">💾 Salvar Partida</button>
+    </div>
+  </div>
+
+  <script>
+    // Placar
+    let score1 = 0, score2 = 0;
+    let fouls1 = 0, fouls2 = 0;
+
+    $(".add-goal").click(function(){
+      let team = $(this).data("team");
+      if(team === 1){ score1++; $("#score1").text(score1); }
+      else { score2++; $("#score2").text(score2); }
+    });
+
+    $(".remove-goal").click(function(){
+      let team = $(this).data("team");
+      if(team === 1 && score1 > 0){ score1--; $("#score1").text(score1); }
+      else if(team === 2 && score2 > 0){ score2--; $("#score2").text(score2); }
+    });
+
+    $(".add-foul").click(function(){
+      let team = $(this).data("team");
+      if(team === 1){ fouls1++; $("#fouls1").text(fouls1); }
+      else { fouls2++; $("#fouls2").text(fouls2); }
+    });
+
+    $(".remove-foul").click(function(){
+      let team = $(this).data("team");
+      if(team === 1 && fouls1 > 0){ fouls1--; $("#fouls1").text(fouls1); }
+      else if(team === 2 && fouls2 > 0){ fouls2--; $("#fouls2").text(fouls2); }
+    });
+
+    // Cronômetro
+    let timer;
+    let seconds = 0;
+    let running = false;
+
+    function updateTimer(){
+      let min = String(Math.floor(seconds / 60)).padStart(2,"0");
+      let sec = String(seconds % 60).padStart(2,"0");
+      $("#timer").text(min + ":" + sec);
+    }
+
+    $("#start").click(function(){
+      if(!running){
+        running = true;
+        timer = setInterval(() => {
+          seconds++;
+          updateTimer();
+        }, 1000);
+      }
+    });
+
+    $("#pause").click(function(){
+      running = false;
+      clearInterval(timer);
+    });
+
+    $("#reset").click(function(){
+      running = false;
+      clearInterval(timer);
+      seconds = 0;
+      updateTimer();
+    });
+
+    // Salvar partida
+    $("#saveMatch").click(function(){
+      let team1 = $("#team1 .team-name").text();
+      let team2 = $("#team2 .team-name").text();
+      let matchData = `
+===== DETALHES DA PARTIDA =====
+${team1} ${score1} x ${score2} ${team2}
+
+Faltas:
+${team1}: ${fouls1}
+${team2}: ${fouls2}
+
+Tempo de jogo: ${$("#timer").text()}
+===============================
+      `;
+      alert(matchData);
+    });
+
+    updateTimer();
+  </script>
+
+</body>
+</html>

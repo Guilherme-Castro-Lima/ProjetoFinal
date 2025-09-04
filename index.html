@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placar Digital</title>
+
+  <!-- Fonte Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: #141422;
+      --text-light: #eaeaea;
+      --accent: #00ff88;
+      --accent-glow: rgba(0, 255, 136, 0.6);
+      --btn-radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111122, var(--bg-dark));
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 2rem 1rem 1rem 1rem; /* mais espaço em cima */
+    }
+
+    header h1 {
+      font-size: 3.5rem;   /* título maior */
+      font-weight: 700;
+      text-align: center;
+      color: var(--accent);
+      text-shadow: 0 0 18px var(--accent-glow);
+      letter-spacing: 3px;
+      margin-top: 1.5rem;  /* desce um pouco mais */
+    }
+
+    header .auth-btn {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--accent);
+      color: var(--bg-dark);
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    header .auth-btn:hover {
+      background: #00cc6d;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .sports-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    /* Card esportes */
+    .sport-card {
+      flex: 1 1 220px;
+      max-width: 260px;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: var(--btn-radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Efeito shine neon */
+    .sport-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(120deg, transparent, var(--accent-glow), transparent);
+      transform: rotate(45deg);
+      transition: 0.5s;
+      opacity: 0;
+    }
+
+    .sport-card:hover::before {
+      opacity: 1;
+      animation: shine 1s forwards;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    .sport-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 25px var(--accent-glow);
+      color: var(--accent);
+    }
+
+    .sport-icon {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .sport-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+      text-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .sport-desc {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: var(--bg-dark);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 0 15px var(--accent-glow);
+      display: none;
+      z-index: 1000;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2.2rem;
+        margin-top: 1rem;
+      }
+      .sport-title {
+        font-size: 1.3rem;
+      }
+      .sport-desc {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Placar Digital</h1>
+    <button class="auth-btn">Entrar / Cadastrar</button>
+  </header>
+
+  <main>
+    <div class="sports-grid">
+      <div class="sport-card" data-sport="Futsal">
+        <span class="sport-icon">⚽</span>
+        <div class="sport-title">Futsal</div>
+        <div class="sport-desc">Controle de gols, faltas e cronômetro para jogos de futsal.</div>
+      </div>
+
+      <div class="sport-card" data-sport="Basquete">
+        <span class="sport-icon">🏀</span>
+        <div class="sport-title">Basquete</div>
+        <div class="sport-desc">Pontuação +1, +2 e +3, além de faltas e tempo de jogo.</div>
+      </div>
+
+      <div class="sport-card" data-sport="Vôlei">
+        <span class="sport-icon">🏐</span>
+        <div class="sport-title">Vôlei</div>
+        <div class="sport-desc">Sets, pontos e cronômetro para partidas de vôlei.</div>
+      </div>
+
+      <div class="sport-card" data-sport="Handebol">
+        <span class="sport-icon">🤾</span>
+        <div class="sport-title">Handebol</div>
+        <div class="sport-desc">Placar de gols, faltas e tempo de jogo adaptado ao handebol.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Placar Digital — Todos os direitos reservados.
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    $(function(){
+      $(".sport-card").on("click", function(){
+        let sport = $(this).data("sport");
+        showToast("Você escolheu " + sport);
+      });
+
+      function showToast(message){
+        let $toast = $("#toast");
+        $toast.stop(true, true).text(message).fadeIn(300);
+        setTimeout(() => {
+          $toast.fadeOut(400);
+        }, 2500);
+      }
+    });
+  </script>
+
+</body>
+</html>
